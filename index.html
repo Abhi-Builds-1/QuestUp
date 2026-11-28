@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101225" />
+  <title>QuestUp — Level up your real life</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">✦</span><span>Quest<span class="brand-accent">Up</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav>
+        <button class="nav-item active" data-view="dashboard"><span>⌂</span> Dashboard</button>
+        <button class="nav-item" data-view="quests"><span>⚔</span> My quests</button>
+        <button class="nav-item" data-view="character"><span>♙</span> Character</button>
+        <button class="nav-item" data-view="achievements"><span>✧</span> Achievements</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-card">
+          <div class="mini-icon">🌱</div>
+          <strong>Small steps. Big story.</strong>
+          <p>Your real-life progress is the real reward.</p>
+        </div>
+        <div class="profile-mini"><div class="avatar-small">🧙</div><div><strong id="sideName">Adventurer</strong><small id="sideLevel">Level 1 Explorer</small></div><button id="editName" title="Edit name">✎</button></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><div class="eyebrow" id="todayLabel">YOUR ADVENTURE CONTINUES</div><h1 id="pageTitle">Good morning, Adventurer <span>✦</span></h1></div>
+        <div class="top-actions"><div class="streak-pill">🔥 <strong id="streakTop">0</strong><span>day streak</span></div><div class="coin-pill">🪙 <strong id="coinsTop">0</strong></div><button class="avatar-small top-avatar" data-view="character">🧙</button></div>
+      </header>
+
+      <section id="dashboardView" class="view">
+        <div class="hero-card">
+          <div class="hero-copy"><div class="tag">✦ YOUR DAILY ADVENTURE</div><h2>Become the hero<br>of your own story.</h2><p>Every real-world action moves your character forward. What will you conquer today?</p><button class="primary-btn" id="jumpQuests">Explore today's quests <span>→</span></button></div>
+          <div class="hero-art"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="hero-spark">✦</div><div class="hero-character">🧙🏻‍♂️</div><div class="hero-platform"></div><div class="hero-caption">LEVEL UP YOUR REAL LIFE</div></div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon purple">⚡</div><div><span>Total XP</span><strong id="xpStat">0</strong><small>Keep earning experience</small></div></article>
+          <article class="stat-card"><div class="stat-icon gold">🪙</div><div><span>Coins earned</span><strong id="coinStat">0</strong><small>Spend on future cosmetics</small></div></article>
+          <article class="stat-card"><div class="stat-icon green">✓</div><div><span>Quests completed</span><strong id="completedStat">0</strong><small>Actions you made happen</small></div></article>
+          <article class="stat-card"><div class="stat-icon orange">🔥</div><div><span>Current streak</span><strong id="streakStat">0 days</strong><small>Consistency over perfection</small></div></article>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">MAKE TODAY COUNT</div><h2>Today's quests <span class="muted" id="questCount">(0/3)</span></h2></div><button class="text-btn" id="seeAll">See all quests →</button></div>
+        <div id="dashboardQuests" class="quest-grid"></div>
+
+        <div class="bottom-grid">
+          <section class="panel level-panel"><div class="panel-head"><div><div class="eyebrow">YOUR JOURNEY</div><h3>Level progress</h3></div><span class="level-badge" id="levelBadge">LVL 1</span></div><div class="level-row"><div class="level-avatar">🧙</div><div class="level-info"><strong id="levelTitle">Novice Explorer</strong><span id="xpProgressText">0 / 100 XP to next level</span><div class="progress-track"><div id="levelProgress" class="progress-fill"></div></div></div></div><div class="level-foot"><span>⭐ Keep showing up</span><span id="nextLevel">100 XP to Level 2</span></div></section>
+          <section class="panel focus-panel"><div class="panel-head"><div><div class="eyebrow">FOCUS MODE</div><h3>One step at a time</h3></div><span class="focus-icon">◷</span></div><p>Give one task your full attention. Start a short focus session.</p><div class="timer-display" id="timerDisplay">25:00</div><div class="timer-controls"><button class="primary-btn small" id="timerStart">Start focus</button><button class="secondary-btn small" id="timerReset">Reset</button></div></section>
+        </div>
+      </section>
+
+      <section id="questsView" class="view hidden">
+        <div class="page-intro"><div><div class="eyebrow">YOUR MISSION BOARD</div><h2>Choose progress over perfection.</h2><p>Complete the small things. They add up to something great.</p></div><button class="primary-btn" id="addQuestBtn">＋ Create quest</button></div>
+        <div class="filter-row"><button class="filter active" data-filter="all">All quests</button><button class="filter" data-filter="active">Active</button><button class="filter" data-filter="done">Completed</button></div>
+        <div id="allQuests" class="quest-grid"></div>
+      </section>
+
+      <section id="characterView" class="view hidden">
+        <div class="eyebrow">YOUR IN-GAME IDENTITY</div><h2 class="standalone-title">This is your story.</h2>
+        <div class="character-layout"><div class="character-showcase"><div class="character-halo"></div><div class="big-character" id="bigCharacter">🧙🏻‍♂️</div><div class="character-name" id="characterName">Adventurer</div><div class="character-rank" id="characterRank">NOVICE EXPLORER</div></div><div class="panel character-details"><div class="eyebrow">CHARACTER STATS</div><h3>Your growth so far</h3><div class="detail-line"><span>Level</span><strong id="charLevel">1</strong></div><div class="detail-line"><span>Total experience</span><strong id="charXP">0 XP</strong></div><div class="detail-line"><span>Coins</span><strong id="charCoins">0 🪙</strong></div><div class="detail-line"><span>Quests completed</span><strong id="charCompleted">0</strong></div><hr><label class="field-label" for="nameInput">Character name</label><input id="nameInput" maxlength="18" placeholder="Enter your name"><button class="primary-btn full" id="saveName">Save character</button><hr><div class="eyebrow">STUDENT PROFILE</div>
+          <label class="field-label" for="studentName">Full name</label><input id="studentName" maxlength="50" placeholder="Enter your name">
+          <label class="field-label" for="scholarNo">Scholar number</label><input id="scholarNo" maxlength="30" placeholder="Enter locally (optional)">
+          <label class="field-label" for="branchSection">Branch & section</label><input id="branchSection" maxlength="50" placeholder="e.g. CSE · Section 2">
+          <button class="secondary-btn full" id="saveStudentProfile">Save student profile</button>
+          <div class="eyebrow avatar-label">CHOOSE YOUR AVATAR</div><div class="avatar-options"><button class="avatar-option selected">🧙🏻‍♂️</button><button class="avatar-option">🧝🏻</button><button class="avatar-option">🦸🏻</button><button class="avatar-option">🥷🏻</button><button class="avatar-option">🧑🏻‍🚀</button></div></div></div>
+      </section>
+
+      <section id="achievementsView" class="view hidden">
+        <div class="eyebrow">MILESTONES & MOMENTS</div><h2 class="standalone-title">Every win matters.</h2><p class="muted intro-copy">Badges are unlocked by taking meaningful action in real life.</p><div id="badgesGrid" class="badges-grid"></div>
+      </section>
+      <footer>QuestUp <span>•</span> Progress in real life, one quest at a time.</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="questModal"><div class="modal"><button class="modal-close" id="closeModal">×</button><div class="eyebrow">ADD TO YOUR ADVENTURE</div><h2>Create a quest</h2><p>Choose one small action you can realistically complete.</p><form id="questForm"><label class="field-label">Quest name</label><input id="questName" maxlength="42" placeholder="e.g. Read 10 pages" required><label class="field-label">Category</label><select id="questCategory"><option>Study</option><option>Fitness</option><option>Reading</option><option>Coding</option><option>Mindfulness</option><option>Personal</option></select><label class="field-label">Reward</label><div class="reward-preview">⚡ 25 XP <span>•</span> 🪙 10 coins</div><button class="primary-btn full" type="submit">Create quest ✦</button></form></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
